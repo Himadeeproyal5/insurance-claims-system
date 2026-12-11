@@ -1,0 +1,9 @@
+I applied SQL in my Insurance Claims Management System, a Spring Boot application that manages customers, insurance policies and claims. I used SQL for database design, data integrity and reporting.
+
+Design: I designed a normalised relational schema with three tables, customers, policies and claims, linked one-to-many through foreign keys. I added unique constraints on email, policy number and claim number, and CHECK constraints so that only valid statuses and policy types are stored, amounts are positive, a policy's end date is after its start date, and an approved amount can never exceed the claimed amount. These rules are enforced by the database as well as by the Java code. I created indexes on the columns used for joins and filters, and a view, v_claim_details, that joins all three tables for reporting.
+
+Application: Routine create, read and update operations use Spring Data JPA, and the key business check is an aggregate query that totals approved claim amounts on a policy to find the cover still remaining before a new claim is accepted or approved.
+
+Reporting: I wrote ten analytical queries, six of which power the application's dashboard through JdbcTemplate. They use conditional aggregation with CASE to calculate the approval rate, GROUP BY with HAVING to find policies that have used more than half of their cover, and common table expressions to calculate the loss ratio per policy type. Premium and payouts are aggregated separately first to avoid double counting after the join. Window functions rank the top claimants with RANK(), keep a running payout total with SUM() OVER and compare consecutive payouts with LAG(). Correlated and NOT EXISTS subqueries find claims above their category average and customers who have never claimed.
+
+I kept the SQL standard so that it runs on both H2 and MySQL 8, and I verified it with automated integration tests.

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Insurance Claims Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+    <h1>Insurance Claims Management</h1>
+    <nav>
+        <button class="tab active" data-view="dashboard">Dashboard</button>
+        <button class="tab" data-view="claims">Claims</button>
+        <button class="tab" data-view="policies">Policies</button>
+        <button class="tab" data-view="customers">Customers</button>
+        <button class="tab" data-view="reports">Reports</button>
+    </nav>
+</header>
+
+<main>
+    <div id="toast" class="toast" hidden></div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view">
+        <div class="cards" id="summaryCards"></div>
+        <h2>Claims by status</h2>
+        <div id="statusBars" class="bars"></div>
+    </section>
+
+    <!-- CLAIMS -->
+    <section id="claims" class="view" hidden>
+        <div class="row">
+            <form id="claimForm" class="panel">
+                <h2>Submit a claim</h2>
+                <label>Policy <select name="policyId" id="claimPolicy" required></select></label>
+                <label>Incident date <input type="date" name="incidentDate" required></label>
+                <label>Claim amount (₹) <input type="number" name="claimAmount" min="1" step="0.01" required></label>
+                <label>Description <textarea name="description" maxlength="500" required></textarea></label>
+                <button type="submit">Submit claim</button>
+            </form>
+            <div class="panel grow">
+                <div class="panel-head">
+                    <h2>All claims</h2>
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option>SUBMITTED</option>
+                        <option>UNDER_REVIEW</option>
+                        <option>APPROVED</option>
+                        <option>REJECTED</option>
+                        <option>SETTLED</option>
+                    </select>
+                </div>
+                <table>
+                    <thead><tr><th>Claim</th><th>Policy</th><th>Customer</th><th>Incident</th>
+                        <th class="num">Claimed</th><th class="num">Approved</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="claimRows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- POLICIES -->
+    <section id="policies" class="view" hidden>
+        <div class="row">
+            <form id="policyForm" class="panel">
+                <h2>New policy</h2>
+                <label>Customer <select name="customerId" id="policyCustomer" required></select></label>
+                <label>Type
+                    <select name="policyType" required>
+                        <option>HEALTH</option><option>MOTOR</option><option>LIFE</option><option>HOME</option>
+                    </select>
+                </label>
+                <label>Sum insured (₹) <input type="number" name="sumInsured" min="10000" step="0.01" required></label>
+                <label>Annual premium (₹) <input type="number" name="annualPremium" min="1" step="0.01" required></label>
+                <label>Start date <input type="date" name="startDate" required></label>
+                <label>End date <input type="date" name="endDate" required></label>
+                <button type="submit">Create policy</button>
+            </form>
+            <div class="panel grow">
+                <h2>Policies</h2>
+                <table>
+                    <thead><tr><th>Policy</th><th>Customer</th><th>Type</th><th class="num">Sum insured</th>
+                        <th class="num">Premium</th><th>Cover period</th><th>Status</th><th></th></tr></thead>
+                    <tbody id="policyRows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section id="customers" class="view" hidden>
+        <div class="row">
+            <form id="customerForm" class="panel">
+                <h2>New customer</h2>
+                <label>Full name <input name="fullName" maxlength="100" required></label>
+                <label>Email <input type="email" name="email" required></label>
+                <label>Phone <input name="phone" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile"></label>
+                <label>City <input name="city" maxlength="60"></label>
+                <button type="submit">Add customer</button>
+            </form>
+            <div class="panel grow">
+                <div class="panel-head">
+                    <h2>Customers</h2>
+                    <input id="customerSearch" placeholder="Search by name">
+                </div>
+                <table>
+                    <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>City</th></tr></thead>
+                    <tbody id="customerRows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="view" hidden>
+        <div class="panel"><h2>Loss ratio by policy type</h2><div id="reportLoss"></div></div>
+        <div class="panel"><h2>Top claimants (RANK window function)</h2><div id="reportTop"></div></div>
+        <div class="panel"><h2>Monthly claim trend</h2><div id="reportTrend"></div></div>
+        <div class="panel"><h2>Active policies with 50%+ cover used</h2><div id="reportCover"></div></div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
